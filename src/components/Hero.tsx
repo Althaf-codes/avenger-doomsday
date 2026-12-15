@@ -6,6 +6,7 @@ import { Parallax } from "./Parallax";
 import { Runes } from "./Runes";
 import { CountdownTiles, ReleaseLine } from "./Countdown";
 import { Allies } from "./Allies";
+import { VisitorCount } from "./VisitorCount";
 
 const wallPosters = titles.map((t) => ({ t, p: posterOf(t.slug) })).filter((x) => x.p && !x.p.isLogo);
 
@@ -99,6 +100,8 @@ export function Hero() {
               Fast track · {fast} titles
             </Link>
           </div>
+
+          <VisitorCount className="mt-6 animate-rise [animation-delay:440ms]" />
 
           <div className="mt-12 animate-rise [animation-delay:480ms]">
             <Allies where="Home hero" />

@@ -304,6 +304,14 @@ body {
 /* Looping decoration holds still when it can't be seen, and the grain holds during scroll */
 [data-paused], [data-paused] *, [data-paused] *::before, [data-paused] *::after { animation-play-state: paused !important; }
 .is-scrolling .grain { animation-play-state: paused; }
+
+/* Phones and tablets: the site nav slides away while scrolling down and returns on
+   scroll up; the timeline's filter bar moves up into its place and back with it. */
+.site-header, .timeline-bar { transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
+@media (max-width: 1023.98px) {
+  .nav-hidden .site-header { transform: translateY(-100%); }
+  .nav-hidden .timeline-bar { transform: translateY(-4rem); }
+}
 .poster-img { transition: transform 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 .group:hover .poster-img { scale: 1.06; transition: scale 0.9s cubic-bezier(0.16, 1, 0.3, 1); }
 

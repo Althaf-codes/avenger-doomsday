@@ -63,13 +63,13 @@ export function Dock() {
         </span>
       </Link>
       {visitors !== null && (
-        <div className="glass pointer-events-auto hidden items-center gap-2 border border-line-2 px-3 py-2 sm:flex">
+        <div className="glass pointer-events-auto flex items-center gap-2 border border-line-2 px-3 py-2">
           <span className="relative flex h-2 w-2">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald/60" />
             <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald" />
           </span>
           <span className="font-mono text-xs tabular-nums text-ink">{visitors.toLocaleString("en-US")}</span>
-          <span className="label text-[0.52rem] text-faint">travelers</span>
+          <span className="label hidden text-[0.52rem] text-faint min-[380px]:inline">travelers</span>
         </div>
       )}
     </div>

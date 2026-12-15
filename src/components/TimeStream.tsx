@@ -194,7 +194,7 @@ export function TimeStream() {
       </div>
 
       {/* Command bar */}
-      <div className="glass sticky top-16 z-30 mt-10 border-y border-line/80">
+      <div className="timeline-bar glass sticky top-16 z-30 mt-10 border-y border-line/80">
         <div className="mx-auto flex max-w-[1440px] flex-wrap items-center gap-x-6 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-10">
           <div className="flex min-w-0 items-baseline gap-3 lg:hidden">
             <span className="display text-2xl tabular-nums text-emerald">{year}</span>

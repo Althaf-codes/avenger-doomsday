@@ -20,11 +20,43 @@ export function Header() {
   const [solid, setSolid] = useState(false);
   const menu = useRef<HTMLDetailsElement>(null);
 
+  // Solid once scrolled. On small screens (CSS decides) the bar slides away while
+  // scrolling down and glides back as soon as the visitor scrolls up.
   useEffect(() => {
-    const on = () => setSolid(window.scrollY > 24);
-    on();
+    const root = document.documentElement;
+    let lastY = window.scrollY;
+    let hidden = false;
+    let raf = 0;
+    const setHidden = (h: boolean) => {
+      if (h !== hidden) {
+        hidden = h;
+        root.classList.toggle("nav-hidden", h);
+      }
+    };
+    const run = () => {
+      raf = 0;
+      const y = window.scrollY;
+      setSolid(y > 24);
+      if (y < 120 || menu.current?.open) {
+        setHidden(false);
+        lastY = y;
+        return;
+      }
+      const dy = y - lastY;
+      if (Math.abs(dy) < 8) return; // ignore jitter
+      setHidden(dy > 0);
+      lastY = y;
+    };
+    const on = () => {
+      if (!raf) raf = requestAnimationFrame(run);
+    };
+    run();
     window.addEventListener("scroll", on, { passive: true });
-    return () => window.removeEventListener("scroll", on);
+    return () => {
+      window.removeEventListener("scroll", on);
+      cancelAnimationFrame(raf);
+      root.classList.remove("nav-hidden");
+    };
   }, []);
 
   useEffect(() => {
@@ -35,7 +67,7 @@ export function Header() {
 
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 transition-[background,border-color] duration-500 ${
+      className={`site-header fixed inset-x-0 top-0 z-50 transition-[background,border-color,transform] duration-500 ${
         solid ? "glass border-b border-line/80" : "border-b border-transparent"
       }`}
     >
