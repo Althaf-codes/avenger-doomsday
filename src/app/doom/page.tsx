@@ -1,8 +1,12 @@
 import type { Metadata } from "next";
+import type { ReactNode } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { Sigil } from "@/components/Sigil";
 import { CountdownTiles } from "@/components/Countdown";
 import { Reveal } from "@/components/Reveal";
+import { Runes } from "@/components/Runes";
+import { Poster, Portrait } from "@/components/Media";
+import { characters } from "@/data/characters";
 import { titles } from "@/data/titles";
 
 export const metadata: Metadata = {
@@ -57,9 +61,9 @@ const road: { date: string; title: string; body: string }[] = [
     body: "The Fantastic Four: First Steps introduces Reed, Sue, Johnny and Ben, Doom's oldest enemies in the comics. Stay until the very end.",
   },
   {
-    date: "18 Dec 2026",
+    date: "16–18 Dec 2026",
     title: "Doomsday",
-    body: "Avengers: Doomsday reaches cinemas, the first half of the two-part finale that closes out the Multiverse Saga. Avengers: Secret Wars follows.",
+    body: "Avengers: Doomsday reaches cinemas: 16 December in the UK and much of Europe, 17 December in India and Australia, 18 December in the US. It is the first half of the two-part finale that closes out the Multiverse Saga. Avengers: Secret Wars follows.",
   },
 ];
 
@@ -129,54 +133,75 @@ const questions = [
 
 const homework = titles.filter((t) => t.fastTrack && !t.upcoming);
 
+function findChar(name: string) {
+  const n = name.toLowerCase();
+  return characters.find((c) => c.name.toLowerCase() === n || c.realName.toLowerCase() === n || c.realName.toLowerCase().includes(n));
+}
+
+function Heading({ kicker, id, children }: { kicker: string; id: string; children: ReactNode }) {
+  return (
+    <div>
+      <div className="engrave text-[0.66rem] text-gold">{kicker}</div>
+      <h2 id={id} className="display mt-3 text-[clamp(2.6rem,6vw,5rem)] text-ink">{children}</h2>
+    </div>
+  );
+}
+
 export default function DoomPage() {
   return (
     <div className="pb-8">
       {/* HERO */}
-      <section className="relative overflow-hidden border-b border-line/80">
-        <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(50rem_30rem_at_50%_20%,rgb(53_224_141/0.14),transparent_70%),radial-gradient(40rem_20rem_at_50%_110%,rgb(224_49_63/0.12),transparent_70%)]" />
-        <div className="relative mx-auto max-w-5xl px-4 pb-16 pt-14 text-center sm:px-6 md:pt-20">
-          <Sigil className="mx-auto h-28 w-24 animate-rise drop-shadow-[0_10px_40px_rgb(53_224_141/0.35)]" />
-          <div className="label mt-8 text-blood animate-flicker">Classified · Latverian file 1962</div>
-          <h1 className="mt-4 font-display text-[clamp(2.75rem,9vw,6.5rem)] font-black leading-[0.95] tracking-wide">
-            <span className="metal-text">THE MASK</span>
-            <br />
-            <span className="gold-text">COMES DOWN</span>
+      <section className="relative isolate flex min-h-[100svh] items-center overflow-hidden">
+        <div aria-hidden="true" className="absolute inset-0 -z-20">
+          <Image src="/images/doom/poster.jpg" alt="" fill priority sizes="100vw" className="object-cover object-top opacity-30" />
+          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgb(3_5_4/0.55),rgb(3_5_4/0.75)_60%,#030504)]" />
+        </div>
+        <div aria-hidden="true" className="absolute inset-0 -z-10 bg-[radial-gradient(50rem_30rem_at_50%_45%,rgb(53_224_141/0.16),transparent_70%),radial-gradient(40rem_20rem_at_50%_110%,rgb(227_40_58/0.18),transparent_70%)]" />
+        <div aria-hidden="true" data-anim-zone="" className="absolute left-1/2 top-1/2 -z-10 aspect-square w-[min(140vw,1000px)] -translate-x-1/2 -translate-y-1/2 opacity-70">
+          <Runes className="h-full w-full" />
+        </div>
+        <div className="relative mx-auto max-w-5xl px-4 pb-20 pt-28 text-center sm:px-6">
+          <div className="relative mx-auto aspect-square w-44 animate-rise sm:w-56">
+            <div className="absolute inset-[-18%] rounded-full bg-emerald/25 blur-3xl animate-pulse-glow" />
+            <div className="relative h-full w-full overflow-hidden rounded-full shadow-[0_30px_70px_-10px_rgb(0_0_0/0.95),0_0_0_1px_rgb(207_169_94/0.6),0_0_0_6px_rgb(3_5_4/0.9),0_0_0_7px_rgb(207_169_94/0.25)]">
+              <Image src="/images/doom/mask.jpg" alt="Doctor Doom's mask" fill priority sizes="224px" className="object-cover" />
+            </div>
+          </div>
+          <div className="label mt-10 text-blood animate-rise [animation-delay:100ms]">Classified · Latverian file · 1962</div>
+          <h1 className="mt-5 animate-rise [animation-delay:180ms]">
+            <span className="display sheen metal block text-[clamp(4rem,14vw,11rem)]" data-text="The mask">The mask</span>
+            <span className="display gilded block text-[clamp(4rem,14vw,11rem)]">comes down</span>
           </h1>
-          <p className="mx-auto mt-6 max-w-2xl text-lg leading-relaxed text-ink/85">
-            Scientist. Sorcerer. Monarch. The greatest villain in Marvel&apos;s history walks into the MCU on 18 December 2026, wearing a face we all know.
+          <p className="mx-auto mt-7 max-w-2xl text-lg leading-relaxed text-ink/80 animate-rise [animation-delay:260ms]">
+            Everything you need to know about Victor von Doom before he arrives in cinemas: who he is, what he can do, and who will stand in his way.
           </p>
-          <div className="mx-auto mt-10 max-w-2xl">
-            <CountdownTiles size="xl" />
+          <div className="mt-10 flex justify-center animate-rise [animation-delay:340ms]">
+            <CountdownTiles size="lg" />
           </div>
         </div>
       </section>
 
-      <div className="mx-auto max-w-6xl space-y-24 px-4 pt-20 sm:px-6">
-        {/* SUBJECT FILE */}
+      <div className="mx-auto max-w-[1280px] space-y-32 px-4 sm:px-6 lg:px-10">
+        {/* FILE */}
         <Reveal>
-          <section aria-labelledby="who" className="grid gap-10 lg:grid-cols-[1fr_1.2fr]">
+          <section aria-labelledby="who" className="grid gap-12 lg:grid-cols-[1.2fr_1fr]">
             <div>
-              <div className="label text-gold">Subject file</div>
-              <h2 id="who" className="mt-3 font-display text-3xl font-bold tracking-wide sm:text-4xl">Who is Victor von Doom?</h2>
-              <div className="mt-5 space-y-4 leading-relaxed text-ink/85">
+              <Heading kicker="The file" id="who">Who is Victor von Doom?</Heading>
+              <div className="mt-6 space-y-5 text-lg leading-relaxed text-ink/80">
                 <p>
-                  In the comics, Victor grew up poor in the small European nation of Latveria. His mother was a sorceress who died bargaining with dark powers. He swore he would never be powerless again.
+                  A scientist, a sorcerer and the absolute ruler of Latveria, a small European nation that answers to nobody. Victor von Doom is brilliant, proud and certain that the world would be better if he ran it.
                 </p>
                 <p>
-                  A scholarship took him to America, where he met a brilliant student named Reed Richards. An experiment went wrong, Victor blamed Reed, and he left with a scarred face and a grudge that has lasted sixty years.
-                </p>
-                <p>
-                  He came back home, took the throne and sealed himself inside iron. What makes him frightening is that he believes he is the only one who can save humanity, and that the price is ruling it.
+                  In the comics he&apos;s the Fantastic Four&apos;s greatest enemy and, for many readers, the greatest villain Marvel ever made. He isn&apos;t cruel for fun. He believes he is the only one capable of saving everyone, and he will burn anything that gets in the way.
                 </p>
               </div>
             </div>
-            <div className="plate-frame is-doom self-start">
-              <dl className="plate brackets grid sm:grid-cols-2">
-                {file.map(([k, v]) => (
-                  <div key={k} className="border-b border-line/70 px-6 py-5 sm:odd:border-r">
-                    <dt className="label text-[0.58rem] text-faint">{k}</dt>
-                    <dd className="mt-1.5 font-display text-lg font-bold text-ink">{v}</dd>
+            <div className="frame doom cut self-start">
+              <dl className="inner cut grid sm:grid-cols-2">
+                {file.map(([k, v], i) => (
+                  <div key={k} className={`p-5 ${i < file.length - 2 ? "border-b border-line" : ""} ${i % 2 === 0 ? "sm:border-r sm:border-line" : ""}`}>
+                    <dt className="label text-[0.56rem] text-faint">{k}</dt>
+                    <dd className="display mt-2 text-2xl text-ink">{v}</dd>
                   </div>
                 ))}
               </dl>
@@ -185,115 +210,133 @@ export default function DoomPage() {
         </Reveal>
 
         {/* ARSENAL */}
-        <Reveal>
-          <section aria-labelledby="arsenal">
-            <div className="label text-gold">Arsenal</div>
-            <h2 id="arsenal" className="mt-3 font-display text-3xl font-bold tracking-wide sm:text-4xl">What makes him dangerous</h2>
-            <div className="mt-8 grid gap-3 sm:grid-cols-2">
-              {arsenal.map((a, i) => (
-                <div key={a.name} className="plate-frame">
-                  <div className="plate h-full p-6">
-                    <div className="font-mono text-xs text-emerald">0{i + 1}</div>
-                    <h3 className="mt-2 font-display text-xl font-bold">{a.name}</h3>
-                    <p className="mt-2 leading-relaxed text-muted">{a.body}</p>
+        <section aria-labelledby="arsenal">
+          <Reveal>
+            <Heading kicker="Arsenal" id="arsenal">What makes him dangerous</Heading>
+          </Reveal>
+          <div className="mt-10 grid gap-4 md:grid-cols-2 xl:grid-cols-4">
+            {arsenal.map((a, i) => (
+              <Reveal key={a.name} delay={i * 90}>
+                <div className="frame cut group h-full transition-transform duration-500 hover:-translate-y-1">
+                  <div className="inner cut relative h-full overflow-hidden p-7">
+                    <span aria-hidden="true" className="display absolute -right-2 -top-4 text-[8rem] leading-none text-transparent [-webkit-text-stroke:1px_rgb(207_169_94/0.2)] transition-colors group-hover:[-webkit-text-stroke:1px_rgb(53_224_141/0.5)]">
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <h3 className="display relative mt-16 text-3xl text-ink">{a.name}</h3>
+                    <p className="relative mt-3 leading-relaxed text-muted">{a.body}</p>
                   </div>
                 </div>
-              ))}
-            </div>
-          </section>
-        </Reveal>
+              </Reveal>
+            ))}
+          </div>
+        </section>
 
         {/* ROAD */}
-        <Reveal>
-          <section aria-labelledby="road">
-            <div className="label text-gold">The road so far</div>
-            <h2 id="road" className="mt-3 font-display text-3xl font-bold tracking-wide sm:text-4xl">How we got here</h2>
-            <ol className="relative mt-10 space-y-8 border-l border-line-2 pl-8">
-              {road.map((r, i) => (
-                <li key={r.date} className="relative">
-                  <span
-                    aria-hidden="true"
-                    className={`absolute -left-[2.35rem] top-1 h-3 w-3 rotate-45 ${i === road.length - 1 ? "bg-blood shadow-[0_0_14px_#e0313f]" : "border border-gold bg-gold-deep"}`}
-                  />
-                  <div className="label text-emerald">{r.date}</div>
-                  <h3 className="mt-1 font-display text-xl font-bold">{r.title}</h3>
-                  <p className="mt-1.5 max-w-2xl leading-relaxed text-muted">{r.body}</p>
+        <section aria-labelledby="road">
+          <Reveal>
+            <Heading kicker="The road" id="road">How we got here</Heading>
+          </Reveal>
+          <ol className="relative mt-12 grid gap-10 md:grid-cols-4 md:gap-6">
+            <div aria-hidden="true" className="absolute left-0 right-0 top-[7px] hidden h-px bg-gradient-to-r from-emerald via-gold to-blood md:block" />
+            {road.map((r, i) => (
+              <Reveal key={r.title} delay={i * 110}>
+                <li className="relative pl-8 md:pl-0 md:pt-10">
+                  <span aria-hidden="true" className={`absolute left-0 top-1 h-4 w-4 rotate-45 border md:top-0 ${i === road.length - 1 ? "border-blood bg-blood shadow-[0_0_20px_#e3283a]" : "border-gold bg-void"}`} />
+                  <div className="label text-[0.6rem] text-emerald">{r.date}</div>
+                  <h3 className="display mt-2 text-3xl text-ink">{r.title}</h3>
+                  <p className="mt-2 leading-relaxed text-muted">{r.body}</p>
                 </li>
-              ))}
-            </ol>
-          </section>
-        </Reveal>
+              </Reveal>
+            ))}
+          </ol>
+        </section>
 
         {/* ROSTER */}
-        <Reveal>
-          <section aria-labelledby="roster">
-            <div className="label text-gold">Who answers the call</div>
-            <h2 id="roster" className="mt-3 font-display text-3xl font-bold tracking-wide sm:text-4xl">The council against Doom</h2>
-            <p className="mt-3 max-w-2xl text-sm text-muted">
-              Names confirmed in Marvel Studios&apos; March 2025 cast announcement. Others have been reported since, and we only list what the studio announced then.
-            </p>
-            <div className="mt-8 grid gap-3 md:grid-cols-2">
-              {roster.map((g) => (
-                <div key={g.group} className="plate-frame">
-                  <div className="plate h-full p-6">
-                    <h3 className="label text-gold">{g.group}</h3>
-                    <ul className="mt-4 divide-y divide-line/70">
-                      {g.names.map(([role, actor]) => (
-                        <li key={role} className="flex items-baseline justify-between gap-4 py-2.5">
-                          <span className="font-semibold text-ink">{role}</span>
-                          <span className="text-right text-sm text-muted">{actor}</span>
-                        </li>
-                      ))}
-                    </ul>
-                  </div>
+        <section aria-labelledby="roster">
+          <Reveal>
+            <Heading kicker="Confirmed cast, March 2025" id="roster">The council against Doom</Heading>
+          </Reveal>
+          <div className="mt-12 space-y-12">
+            {roster.map((g) => (
+              <div key={g.group}>
+                <div className="flex items-center gap-4">
+                  <h3 className="engrave text-[0.7rem] text-gold">{g.group}</h3>
+                  <span className="rule flex-1" />
                 </div>
-              ))}
-            </div>
-          </section>
-        </Reveal>
+                <ul className="mt-5 grid grid-cols-3 gap-3 sm:grid-cols-5 lg:grid-cols-7 xl:grid-cols-10">
+                  {g.names.map(([who, actor]) => {
+                    const c = findChar(who);
+                    const inner = (
+                      <>
+                        {c ? (
+                          <Portrait character={c} sizes="130px" className="aspect-[3/4] cut [--cut:10px]" />
+                        ) : (
+                          <div className="cut flex aspect-[3/4] items-center justify-center bg-[radial-gradient(circle_at_50%_35%,#1d3a2a,#050a07_70%)] [--cut:10px]">
+                            <span className="display text-3xl gilded">{who[0]}</span>
+                          </div>
+                        )}
+                        <span className="mt-2 block truncate text-xs font-semibold text-ink group-hover:text-emerald">{who}</span>
+                        <span className="block truncate text-[0.68rem] text-faint">{actor}</span>
+                      </>
+                    );
+                    return (
+                      <li key={who}>
+                        {c ? (
+                          <Link href={`/characters/${c.slug}`} className="duo-hover group block">{inner}</Link>
+                        ) : (
+                          <div className="group">{inner}</div>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
+          </div>
+        </section>
 
         {/* QUESTIONS */}
-        <Reveal>
-          <section aria-labelledby="questions">
-            <div className="label text-gold">Open questions</div>
-            <h2 id="questions" className="mt-3 font-display text-3xl font-bold tracking-wide sm:text-4xl">What we don&apos;t know yet</h2>
-            <p className="mt-3 text-sm text-muted">Speculation, clearly labeled. Nothing here is confirmed.</p>
-            <div className="mt-8 space-y-3">
-              {questions.map((q) => (
-                <details key={q.q} className="group plate-frame">
-                  <summary className="plate flex cursor-pointer list-none items-center justify-between gap-4 px-6 py-5 [&::-webkit-details-marker]:hidden">
-                    <span className="font-display text-lg font-bold">{q.q}</span>
-                    <span className="font-mono text-xl text-emerald transition-transform group-open:rotate-45" aria-hidden="true">+</span>
-                  </summary>
-                  <div className="plate -mt-px px-6 pb-6 leading-relaxed text-muted">{q.a}</div>
-                </details>
-              ))}
-            </div>
-          </section>
-        </Reveal>
+        <section aria-labelledby="questions" className="grid gap-10 lg:grid-cols-[1fr_1.4fr]">
+          <Reveal>
+            <Heading kicker="Open questions" id="questions">What we don&apos;t know yet</Heading>
+          </Reveal>
+          <div className="space-y-3">
+            {questions.map((q) => (
+              <details key={q.q} className="group frame cut">
+                <summary className="inner cut flex cursor-pointer items-center justify-between gap-4 px-6 py-5">
+                  <span className="display text-2xl text-ink">{q.q}</span>
+                  <span aria-hidden="true" className="text-2xl text-gold transition-transform duration-300 group-open:rotate-45">+</span>
+                </summary>
+                <div className="inner -mt-px px-6 pb-6 leading-relaxed text-muted">{q.a}</div>
+              </details>
+            ))}
+          </div>
+        </section>
 
         {/* HOMEWORK */}
-        <Reveal>
-          <section aria-labelledby="homework" className="plate-frame is-doom">
-            <div className="plate brackets p-6 sm:p-10">
-              <div className="label text-gold">Homework</div>
-              <h2 id="homework" className="mt-3 font-display text-3xl font-bold tracking-wide sm:text-4xl">
-                {homework.length} stories to see before you face him
-              </h2>
-              <ol className="mt-8 grid gap-x-8 gap-y-2 sm:grid-cols-2">
-                {homework.map((t, i) => (
-                  <li key={t.slug}>
-                    <Link href={`/title/${t.slug}`} className="group flex items-baseline gap-3 py-1.5">
-                      <span className="font-mono text-xs text-gold">{String(i + 1).padStart(2, "0")}</span>
-                      <span className="text-ink group-hover:text-emerald">{t.title}</span>
+        <section aria-labelledby="homework" className="frame doom cut">
+          <div className="inner cut relative overflow-hidden p-6 sm:p-12">
+            <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(60%_80%_at_100%_0%,rgb(227_40_58/0.18),transparent_60%)]" />
+            <div className="relative">
+              <Heading kicker="Homework" id="homework">{homework.length} stories before Doom</Heading>
+              <p className="mt-4 max-w-2xl text-lg text-muted">Short on time? These are the ones that set up Doomsday, in story order.</p>
+              <ul className="no-scrollbar -mx-2 mt-10 flex gap-3 overflow-x-auto px-2 pb-4">
+                {homework.map((t) => (
+                  <li key={t.slug} className="w-32 shrink-0 sm:w-36">
+                    <Link href={`/title/${t.slug}`} className="group block">
+                      <div className="relative aspect-[2/3] overflow-hidden ring-1 ring-white/10">
+                        <Poster title={t} sizes="144px" imgClassName="transition-transform duration-700 group-hover:scale-110" />
+                        <span className="poster-shine" />
+                      </div>
+                      <span className="mt-2 block truncate text-xs font-semibold text-muted group-hover:text-ink">{t.title}</span>
                     </Link>
                   </li>
                 ))}
-              </ol>
-              <Link href="/#fast-track" className="btn btn-primary mt-8">Track the fast route</Link>
+              </ul>
+              <Link href="/guides/doomsday-fast-track" className="btn btn-gold mt-8">Follow the fast track</Link>
             </div>
-          </section>
-        </Reveal>
+          </div>
+        </section>
       </div>
     </div>
   );

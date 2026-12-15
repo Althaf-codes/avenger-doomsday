@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { DOOMSDAY_RELEASE } from "@/data/titles";
+import { useRelease } from "./release";
 
 export interface Remaining {
   days: number;
@@ -25,17 +25,22 @@ function compute(target: number): Remaining {
   };
 }
 
-/** Returns null on the server and on the first client render, to avoid hydration mismatch. */
-export function useCountdown(target = DOOMSDAY_RELEASE): Remaining | null {
+/**
+ * Counts down to the opening day in the visitor's own country (local midnight).
+ * Returns null on the server and on the first client render, to avoid hydration mismatch.
+ */
+export function useCountdown(): Remaining | null {
+  const release = useRelease();
+  const target = release?.target;
   const [state, setState] = useState<Remaining | null>(null);
   useEffect(() => {
-    const t = new Date(target).getTime();
-    const tick = () => setState(compute(t));
+    if (target === undefined) return;
+    const tick = () => setState(compute(target));
     tick();
     const id = window.setInterval(tick, 1000);
     return () => window.clearInterval(id);
   }, [target]);
-  return state;
+  return target === undefined ? null : state;
 }
 
 export const pad = (n: number) => n.toString().padStart(2, "0");

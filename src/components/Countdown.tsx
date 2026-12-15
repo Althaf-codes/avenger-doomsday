@@ -2,15 +2,17 @@
 
 import Link from "next/link";
 import { pad, useCountdown } from "@/lib/countdown";
+import { formatRelease, useRelease } from "@/lib/release";
 
-export function CountdownTiles({ size = "lg" }: { size?: "lg" | "xl" }) {
+/** Big countdown plates. */
+export function CountdownTiles({ size = "lg", className = "" }: { size?: "md" | "lg" | "xl"; className?: string }) {
   const r = useCountdown();
   if (r?.released) {
     return (
-      <div className="plate-frame is-doom">
-        <div className="plate px-6 py-5 text-center">
+      <div className={`frame doom cut ${className}`}>
+        <div className="inner cut px-6 py-5 text-center">
           <div className="label text-gold">The wait is over</div>
-          <div className="mt-2 font-display text-2xl font-bold gold-text sm:text-3xl">Doomsday is in cinemas</div>
+          <div className="display mt-2 text-4xl gilded">Doomsday is in cinemas</div>
         </div>
       </div>
     );
@@ -18,23 +20,24 @@ export function CountdownTiles({ size = "lg" }: { size?: "lg" | "xl" }) {
   const units: [string, number | undefined][] = [
     ["Days", r?.days],
     ["Hours", r?.hours],
-    ["Minutes", r?.minutes],
-    ["Seconds", r?.seconds],
+    ["Mins", r?.minutes],
+    ["Secs", r?.seconds],
   ];
+  const num = size === "xl" ? "text-6xl sm:text-8xl" : size === "lg" ? "text-5xl sm:text-6xl" : "text-3xl sm:text-4xl";
   return (
-    <div className="grid grid-cols-4 gap-2 sm:gap-3" role="timer" aria-label="Time until Avengers: Doomsday">
-      {units.map(([label, v]) => (
-        <div key={label} className="plate-frame">
-          <div className={`plate flex flex-col items-center justify-center ${size === "xl" ? "py-5 sm:py-7" : "py-3 sm:py-4"}`}>
-            <span
-              className={`font-mono font-semibold tabular-nums text-emerald emerald-glow ${
-                size === "xl" ? "text-4xl sm:text-6xl" : "text-3xl sm:text-4xl"
-              }`}
-              suppressHydrationWarning
-            >
+    <div className={`flex items-stretch ${className}`} role="timer" aria-label="Time until Avengers: Doomsday">
+      {units.map(([label, v], i) => (
+        <div key={label} className="flex items-stretch">
+          {i > 0 && (
+            <span className={`display self-start px-1 text-emerald/40 sm:px-2 ${num}`} aria-hidden="true">
+              :
+            </span>
+          )}
+          <div className="flex flex-col items-center">
+            <span className={`display tabular-nums text-emerald glow-emerald ${num}`} suppressHydrationWarning>
               {v === undefined ? "--" : pad(v)}
             </span>
-            <span className="label mt-1 text-[0.6rem] text-muted">{label}</span>
+            <span className="label mt-2 text-[0.58rem] text-muted">{label}</span>
           </div>
         </div>
       ))}
@@ -44,21 +47,28 @@ export function CountdownTiles({ size = "lg" }: { size?: "lg" | "xl" }) {
 
 export function CountdownPill() {
   const r = useCountdown();
+  if (r?.released) return null;
   return (
     <Link
       href="/doom"
-      className="group hidden items-center gap-2 border border-line-2 bg-panel/70 px-3 py-1.5 transition-colors hover:border-emerald/60 sm:flex"
-      aria-label="Countdown to Avengers: Doomsday. Open the Doom dossier"
+      className="hidden items-center gap-2 border border-line-2 bg-void/50 px-3 py-1.5 transition-colors hover:border-blood/60 xl:flex"
+      aria-label="Countdown to Avengers: Doomsday"
     >
-      <span className="h-1.5 w-1.5 animate-pulse-glow rounded-full bg-blood shadow-[0_0_8px_#e0313f]" />
-      <span className="label text-[0.625rem] text-muted group-hover:text-ink">
-        {r?.released ? "In cinemas now" : "Doomsday in"}
+      <span className="label text-[0.58rem] text-muted">Doomsday</span>
+      <span className="font-mono text-xs font-semibold tabular-nums text-emerald" suppressHydrationWarning>
+        {r ? `${r.days}d ${pad(r.hours)}:${pad(r.minutes)}:${pad(r.seconds)}` : "--d --:--:--"}
       </span>
-      {!r?.released && (
-        <span className="font-mono text-xs font-semibold tabular-nums text-emerald" suppressHydrationWarning>
-          {r ? `${r.days}d ${pad(r.hours)}h ${pad(r.minutes)}m` : "--d --h --m"}
-        </span>
-      )}
     </Link>
+  );
+}
+
+/** "In cinemas 17 December in India", localised to the visitor. */
+export function ReleaseLine({ prefix = "In cinemas" }: { prefix?: string }) {
+  const r = useRelease();
+  if (!r) return <span>{prefix} 16–18 December</span>;
+  return (
+    <span title={r.fallback ? "We couldn't tell where you are, so this shows the US date." : undefined}>
+      {prefix} {formatRelease(r.date)} {r.fallback ? "(US)" : `in ${r.where}`}
+    </span>
   );
 }

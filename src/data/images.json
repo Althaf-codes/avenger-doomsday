@@ -1,0 +1,662 @@
+{
+  "posters": {
+    "captain-america-the-first-avenger": "/images/posters/captain-america-the-first-avenger.jpg",
+    "captain-marvel": "/images/posters/captain-marvel.jpg",
+    "iron-man": "/images/posters/iron-man.jpg",
+    "iron-man-2": "/images/posters/iron-man-2.jpg",
+    "the-incredible-hulk": "/images/posters/the-incredible-hulk.jpg",
+    "thor": "/images/posters/thor.jpg",
+    "the-avengers": "/images/posters/the-avengers.jpg",
+    "iron-man-3": "/images/posters/iron-man-3.jpg",
+    "thor-the-dark-world": "/images/posters/thor-the-dark-world.jpg",
+    "captain-america-the-winter-soldier": "/images/posters/captain-america-the-winter-soldier.jpg",
+    "guardians-of-the-galaxy": "/images/posters/guardians-of-the-galaxy.jpg",
+    "guardians-of-the-galaxy-vol-2": "/images/posters/guardians-of-the-galaxy-vol-2.jpg",
+    "avengers-age-of-ultron": "/images/posters/avengers-age-of-ultron.jpg",
+    "ant-man": "/images/posters/ant-man.jpg",
+    "captain-america-civil-war": "/images/posters/captain-america-civil-war.jpg",
+    "black-widow": "/images/posters/black-widow.jpg",
+    "black-panther": "/images/posters/black-panther.jpg",
+    "spider-man-homecoming": "/images/posters/spider-man-homecoming.jpg",
+    "doctor-strange": "/images/posters/doctor-strange.jpg",
+    "thor-ragnarok": "/images/posters/thor-ragnarok.jpg",
+    "ant-man-and-the-wasp": "/images/posters/ant-man-and-the-wasp.jpg",
+    "avengers-infinity-war": "/images/posters/avengers-infinity-war.jpg",
+    "avengers-endgame": "/images/posters/avengers-endgame.jpg",
+    "wandavision": "/images/posters/wandavision.jpg",
+    "the-falcon-and-the-winter-soldier": "/images/posters/the-falcon-and-the-winter-soldier.jpg",
+    "shang-chi": "/images/posters/shang-chi.jpg",
+    "spider-man-far-from-home": "/images/posters/spider-man-far-from-home.jpg",
+    "loki-season-1": "/images/posters/loki-season-1.jpg",
+    "what-if-season-1": "/images/posters/what-if-season-1.jpg",
+    "eternals": "/images/posters/eternals.jpg",
+    "spider-man-no-way-home": "/images/posters/spider-man-no-way-home.jpg",
+    "hawkeye": "/images/posters/hawkeye.jpg",
+    "doctor-strange-in-the-multiverse-of-madness": "/images/posters/doctor-strange-in-the-multiverse-of-madness.jpg",
+    "moon-knight": "/images/posters/moon-knight.jpg",
+    "black-panther-wakanda-forever": "/images/posters/black-panther-wakanda-forever.jpg",
+    "ms-marvel": "/images/posters/ms-marvel.jpg",
+    "she-hulk": "/images/posters/she-hulk.jpg",
+    "thor-love-and-thunder": "/images/posters/thor-love-and-thunder.jpg",
+    "werewolf-by-night": "/images/posters/werewolf-by-night.jpg",
+    "guardians-holiday-special": "/images/posters/guardians-holiday-special.jpg",
+    "ironheart": "/images/posters/ironheart.jpg",
+    "echo": "/images/posters/echo.jpg",
+    "ant-man-and-the-wasp-quantumania": "/images/posters/ant-man-and-the-wasp-quantumania.jpg",
+    "guardians-of-the-galaxy-vol-3": "/images/posters/guardians-of-the-galaxy-vol-3.jpg",
+    "secret-invasion": "/images/posters/secret-invasion.jpg",
+    "loki-season-2": "/images/posters/loki-season-2.jpg",
+    "the-marvels": "/images/posters/the-marvels.jpg",
+    "deadpool-and-wolverine": "/images/posters/deadpool-and-wolverine.jpg",
+    "agatha-all-along": "/images/posters/agatha-all-along.jpg",
+    "captain-america-brave-new-world": "/images/posters/captain-america-brave-new-world.jpg",
+    "daredevil-born-again": "/images/posters/daredevil-born-again.jpg",
+    "thunderbolts": "/images/posters/thunderbolts.jpg",
+    "the-fantastic-four-first-steps": "/images/posters/the-fantastic-four-first-steps.jpg",
+    "spider-man-brand-new-day": "/images/posters/spider-man-brand-new-day.jpg",
+    "avengers-doomsday": "/images/posters/avengers-doomsday.jpg"
+  },
+  "characters": {
+    "tony-stark": "/images/characters/tony-stark.jpg",
+    "steve-rogers": "/images/characters/steve-rogers.jpg",
+    "thor": "/images/characters/thor.jpg",
+    "bruce-banner": "/images/characters/bruce-banner.jpg",
+    "natasha-romanoff": "/images/characters/natasha-romanoff.jpg",
+    "clint-barton": "/images/characters/clint-barton.jpg",
+    "nick-fury": "/images/characters/nick-fury.jpg",
+    "carol-danvers": "/images/characters/carol-danvers.jpg",
+    "loki": "/images/characters/loki.jpg",
+    "peter-parker": "/images/characters/peter-parker.jpg",
+    "stephen-strange": "/images/characters/stephen-strange.jpg",
+    "wong": "/images/characters/wong.jpg",
+    "wanda-maximoff": "/images/characters/wanda-maximoff.jpg",
+    "vision": "/images/characters/vision.jpg",
+    "tchalla": "/images/characters/tchalla.jpg",
+    "shuri": "/images/characters/shuri.jpg",
+    "sam-wilson": "/images/characters/sam-wilson.jpg",
+    "bucky-barnes": "/images/characters/bucky-barnes.jpg",
+    "yelena-belova": "/images/characters/yelena-belova.jpg",
+    "peter-quill": "/images/characters/peter-quill.jpg",
+    "gamora": "/images/characters/gamora.jpg",
+    "rocket": "/images/characters/rocket.jpg",
+    "groot": "/images/characters/groot.jpg",
+    "nebula": "/images/characters/nebula.jpg",
+    "drax": "/images/characters/drax.jpg",
+    "mantis": "/images/characters/mantis.jpg",
+    "thanos": "/images/characters/thanos.jpg",
+    "scott-lang": "/images/characters/scott-lang.jpg",
+    "hope-van-dyne": "/images/characters/hope-van-dyne.jpg",
+    "shang-chi": "/images/characters/shang-chi.jpg",
+    "kamala-khan": "/images/characters/kamala-khan.jpg",
+    "monica-rambeau": "/images/characters/monica-rambeau.jpg",
+    "kate-bishop": "/images/characters/kate-bishop.jpg",
+    "matt-murdock": "/images/characters/matt-murdock.jpg",
+    "wilson-fisk": "/images/characters/wilson-fisk.jpg",
+    "pepper-potts": "/images/characters/pepper-potts.jpg",
+    "war-machine": "/images/characters/war-machine.jpg",
+    "peggy-carter": "/images/characters/peggy-carter.jpg",
+    "killmonger": "/images/characters/killmonger.jpg",
+    "kang": "/images/characters/kang.jpg",
+    "jane-foster": "/images/characters/jane-foster.jpg",
+    "phil-coulson": "/images/characters/phil-coulson.jpg",
+    "riri-williams": "/images/characters/riri-williams.jpg",
+    "marc-spector": "/images/characters/marc-spector.jpg",
+    "jennifer-walters": "/images/characters/jennifer-walters.jpg",
+    "deadpool": "/images/characters/deadpool.jpg",
+    "wolverine": "/images/characters/wolverine.jpg",
+    "professor-x": "/images/characters/professor-x.jpg",
+    "reed-richards": "/images/characters/reed-richards.jpg",
+    "sue-storm": "/images/characters/sue-storm.jpg",
+    "johnny-storm": "/images/characters/johnny-storm.jpg",
+    "ben-grimm": "/images/characters/ben-grimm.jpg",
+    "doctor-doom": "/images/characters/doctor-doom.jpg",
+    "john-walker": "/images/characters/john-walker.jpg",
+    "ghost": "/images/characters/ghost.jpg",
+    "bob": "/images/characters/bob.jpg",
+    "red-skull": "/images/characters/red-skull.jpg",
+    "ultron": "/images/characters/ultron.jpg",
+    "hela": "/images/characters/hela.jpg",
+    "agatha-harkness": "/images/characters/agatha-harkness.jpg",
+    "valkyrie": "/images/characters/valkyrie.jpg",
+    "magneto": "/images/characters/magneto.jpg",
+    "okoye": "/images/characters/okoye.jpg",
+    "namor": "/images/characters/namor.jpg",
+    "red-guardian": "/images/characters/red-guardian.jpg",
+    "hank-pym": "/images/characters/hank-pym.jpg",
+    "happy-hogan": "/images/characters/happy-hogan.jpg",
+    "mobius": "/images/characters/mobius.jpg",
+    "cyclops": "/images/characters/cyclops.jpg",
+    "mystique": "/images/characters/mystique.jpg",
+    "nightcrawler": "/images/characters/nightcrawler.jpg",
+    "beast": "/images/characters/beast.jpg",
+    "gambit": "/images/characters/gambit.jpg",
+    "silver-surfer": "/images/characters/silver-surfer.jpg",
+    "galactus": "/images/characters/galactus.jpg"
+  },
+  "sizes": {
+    "posters": {
+      "captain-america-the-first-avenger": [
+        900,
+        1333
+      ],
+      "captain-marvel": [
+        900,
+        1333
+      ],
+      "iron-man": [
+        900,
+        1333
+      ],
+      "iron-man-2": [
+        695,
+        1024
+      ],
+      "the-incredible-hulk": [
+        560,
+        830
+      ],
+      "thor": [
+        900,
+        1334
+      ],
+      "the-avengers": [
+        900,
+        1333
+      ],
+      "iron-man-3": [
+        864,
+        1280
+      ],
+      "thor-the-dark-world": [
+        900,
+        1333
+      ],
+      "captain-america-the-winter-soldier": [
+        900,
+        1333
+      ],
+      "guardians-of-the-galaxy": [
+        900,
+        1333
+      ],
+      "guardians-of-the-galaxy-vol-2": [
+        900,
+        1333
+      ],
+      "avengers-age-of-ultron": [
+        900,
+        1333
+      ],
+      "ant-man": [
+        600,
+        889
+      ],
+      "captain-america-civil-war": [
+        900,
+        1333
+      ],
+      "black-widow": [
+        864,
+        1280
+      ],
+      "black-panther": [
+        900,
+        1333
+      ],
+      "spider-man-homecoming": [
+        900,
+        1333
+      ],
+      "doctor-strange": [
+        900,
+        1333
+      ],
+      "thor-ragnarok": [
+        900,
+        1333
+      ],
+      "ant-man-and-the-wasp": [
+        900,
+        1333
+      ],
+      "avengers-infinity-war": [
+        900,
+        1333
+      ],
+      "avengers-endgame": [
+        900,
+        1333
+      ],
+      "wandavision": [
+        900,
+        1333
+      ],
+      "the-falcon-and-the-winter-soldier": [
+        900,
+        1333
+      ],
+      "shang-chi": [
+        900,
+        1333
+      ],
+      "spider-man-far-from-home": [
+        900,
+        1333
+      ],
+      "loki-season-1": [
+        900,
+        1334
+      ],
+      "what-if-season-1": [
+        900,
+        1334
+      ],
+      "eternals": [
+        900,
+        1333
+      ],
+      "spider-man-no-way-home": [
+        900,
+        1334
+      ],
+      "hawkeye": [
+        853,
+        1280
+      ],
+      "doctor-strange-in-the-multiverse-of-madness": [
+        900,
+        1333
+      ],
+      "moon-knight": [
+        900,
+        1333
+      ],
+      "black-panther-wakanda-forever": [
+        900,
+        1333
+      ],
+      "ms-marvel": [
+        900,
+        1333
+      ],
+      "she-hulk": [
+        900,
+        1333
+      ],
+      "thor-love-and-thunder": [
+        900,
+        1333
+      ],
+      "werewolf-by-night": [
+        900,
+        1206
+      ],
+      "guardians-holiday-special": [
+        900,
+        1333
+      ],
+      "ironheart": [
+        900,
+        1333
+      ],
+      "echo": [
+        900,
+        1333
+      ],
+      "ant-man-and-the-wasp-quantumania": [
+        900,
+        1333
+      ],
+      "guardians-of-the-galaxy-vol-3": [
+        900,
+        1333
+      ],
+      "secret-invasion": [
+        900,
+        1333
+      ],
+      "loki-season-2": [
+        900,
+        1333
+      ],
+      "the-marvels": [
+        900,
+        1333
+      ],
+      "deadpool-and-wolverine": [
+        900,
+        1335
+      ],
+      "agatha-all-along": [
+        900,
+        1333
+      ],
+      "captain-america-brave-new-world": [
+        900,
+        1333
+      ],
+      "daredevil-born-again": [
+        720,
+        900
+      ],
+      "thunderbolts": [
+        864,
+        1280
+      ],
+      "the-fantastic-four-first-steps": [
+        900,
+        1333
+      ],
+      "spider-man-brand-new-day": [
+        900,
+        1350
+      ],
+      "avengers-doomsday": [
+        900,
+        1334
+      ]
+    },
+    "characters": {
+      "tony-stark": [
+        900,
+        1395
+      ],
+      "steve-rogers": [
+        900,
+        1110
+      ],
+      "thor": [
+        600,
+        885
+      ],
+      "bruce-banner": [
+        701,
+        974
+      ],
+      "natasha-romanoff": [
+        900,
+        1229
+      ],
+      "clint-barton": [
+        683,
+        799
+      ],
+      "nick-fury": [
+        900,
+        1145
+      ],
+      "carol-danvers": [
+        900,
+        1069
+      ],
+      "loki": [
+        766,
+        1024
+      ],
+      "peter-parker": [
+        581,
+        774
+      ],
+      "stephen-strange": [
+        900,
+        1147
+      ],
+      "wong": [
+        900,
+        1430
+      ],
+      "wanda-maximoff": [
+        900,
+        1150
+      ],
+      "vision": [
+        900,
+        1341
+      ],
+      "tchalla": [
+        900,
+        1240
+      ],
+      "shuri": [
+        900,
+        1329
+      ],
+      "sam-wilson": [
+        787,
+        1063
+      ],
+      "bucky-barnes": [
+        711,
+        1064
+      ],
+      "yelena-belova": [
+        900,
+        1333
+      ],
+      "peter-quill": [
+        900,
+        1174
+      ],
+      "gamora": [
+        900,
+        1236
+      ],
+      "rocket": [
+        340,
+        412
+      ],
+      "groot": [
+        725,
+        1012
+      ],
+      "nebula": [
+        392,
+        560
+      ],
+      "drax": [
+        307,
+        503
+      ],
+      "mantis": [
+        900,
+        1155
+      ],
+      "thanos": [
+        862,
+        1166
+      ],
+      "scott-lang": [
+        497,
+        650
+      ],
+      "hope-van-dyne": [
+        580,
+        836
+      ],
+      "shang-chi": [
+        794,
+        1059
+      ],
+      "kamala-khan": [
+        900,
+        1145
+      ],
+      "monica-rambeau": [
+        900,
+        1145
+      ],
+      "kate-bishop": [
+        619,
+        800
+      ],
+      "matt-murdock": [
+        900,
+        1200
+      ],
+      "wilson-fisk": [
+        900,
+        1200
+      ],
+      "pepper-potts": [
+        573,
+        1000
+      ],
+      "war-machine": [
+        900,
+        1289
+      ],
+      "peggy-carter": [
+        870,
+        997
+      ],
+      "killmonger": [
+        900,
+        943
+      ],
+      "kang": [
+        900,
+        1333
+      ],
+      "jane-foster": [
+        900,
+        1150
+      ],
+      "phil-coulson": [
+        842,
+        1205
+      ],
+      "riri-williams": [
+        900,
+        1376
+      ],
+      "marc-spector": [
+        744,
+        1140
+      ],
+      "jennifer-walters": [
+        530,
+        716
+      ],
+      "deadpool": [
+        799,
+        939
+      ],
+      "wolverine": [
+        799,
+        939
+      ],
+      "professor-x": [
+        703,
+        918
+      ],
+      "reed-richards": [
+        701,
+        1064
+      ],
+      "sue-storm": [
+        584,
+        927
+      ],
+      "johnny-storm": [
+        900,
+        1236
+      ],
+      "ben-grimm": [
+        900,
+        994
+      ],
+      "doctor-doom": [
+        900,
+        1236
+      ],
+      "john-walker": [
+        900,
+        1331
+      ],
+      "ghost": [
+        709,
+        945
+      ],
+      "bob": [
+        900,
+        1221
+      ],
+      "red-skull": [
+        734,
+        1064
+      ],
+      "ultron": [
+        900,
+        1350
+      ],
+      "hela": [
+        758,
+        1118
+      ],
+      "agatha-harkness": [
+        720,
+        910
+      ],
+      "valkyrie": [
+        900,
+        1171
+      ],
+      "magneto": [
+        900,
+        1199
+      ],
+      "okoye": [
+        900,
+        1038
+      ],
+      "namor": [
+        608,
+        768
+      ],
+      "red-guardian": [
+        480,
+        680
+      ],
+      "hank-pym": [
+        581,
+        813
+      ],
+      "happy-hogan": [
+        900,
+        1405
+      ],
+      "mobius": [
+        900,
+        1254
+      ],
+      "cyclops": [
+        900,
+        1358
+      ],
+      "mystique": [
+        570,
+        822
+      ],
+      "nightcrawler": [
+        900,
+        1132
+      ],
+      "beast": [
+        900,
+        1125
+      ],
+      "gambit": [
+        748,
+        1027
+      ],
+      "silver-surfer": [
+        900,
+        1123
+      ],
+      "galactus": [
+        900,
+        851
+      ]
+    }
+  }
+}
