@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-4 0 80 80"><defs>
+  <linearGradient id="hood" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1f4330"/><stop offset="0.6" stop-color="#0c1d14"/><stop offset="1" stop-color="#040a07"/></linearGradient>
+  <radialGradient id="shade" cx="0.5" cy="0.45" r="0.55"><stop offset="0.6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity="0.85"/></radialGradient>
+  <linearGradient id="face" x1="0" y1="0" x2="1" y2="0.3"><stop offset="0" stop-color="#59655f"/><stop offset="0.3" stop-color="#c9d0cb"/><stop offset="0.5" stop-color="#eef1ed"/><stop offset="0.7" stop-color="#a9b3ad"/><stop offset="1" stop-color="#47524c"/></linearGradient>
+  <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="1.4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M36 1C57 1 70 17 70 38V62L60 79H12L2 62V38C2 17 15 1 36 1Z" fill="url(#hood)"/>
+<path d="M36 1C57 1 70 17 70 38V62L60 79H12L2 62V38C2 17 15 1 36 1Z" fill="none" stroke="#c9a55c" stroke-opacity="0.7" stroke-width="1.4"/>
+<path d="M36 9C52 9 61 21 61 36V64L52 76H20L11 64V36C11 21 20 9 36 9Z" fill="url(#shade)"/>
+<path d="M36 13C48 13 55 20 55 30V47L50 60L41 70H31L22 60L17 47V30C17 20 24 13 36 13Z" fill="url(#face)"/>
+<path d="M19 31.5L36 34.5L53 31.5" fill="none" stroke="#2b3430" stroke-width="1.6" stroke-linejoin="round"/>
+<path d="M36 37V52" stroke="#56625b" stroke-width="1.3"/>
+<g filter="url(#glow)" fill="#35e08d"><polygon points="21,36.5 32.5,38.5 32.5,41.3 22.5,40"/><polygon points="51,36.5 39.5,38.5 39.5,41.3 49.5,40"/></g>
+<path d="M29 57.5H43" stroke="#1a221e" stroke-width="1.8" stroke-linecap="round"/>
+<g stroke="#1a221e" stroke-width="1.2"><path d="M31.5 58V64M34.5 58V65.5M37.5 58V65.5M40.5 58V64"/></g>
+</svg>
