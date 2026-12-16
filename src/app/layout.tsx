@@ -4,6 +4,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Dock } from "@/components/Dock";
 import { MotionGovernor } from "@/components/MotionGovernor";
+import { Analytics } from "@vercel/analytics/next";
 import { site } from "@/data/site";
 import "./globals.css";
 
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Footer />
         <Dock />
         <MotionGovernor />
+        <Analytics />
       </body>
     </html>
   );
