@@ -214,7 +214,7 @@ export default async function TitlePage({ params }: PageProps<"/title/[slug]">) 
           </section>
         </div>
 
-        <nav aria-label="Previous and next in the time stream" className="mt-20 grid gap-4 sm:grid-cols-2">
+        <nav aria-label="Previous and next in the time stream" className="mt-20 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
           {[prev, next].map((x, k) =>
             x ? (
               <Link key={x.slug} href={`/title/${x.slug}`} className={`group frame cut block ${k ? "sm:text-right" : ""}`}>

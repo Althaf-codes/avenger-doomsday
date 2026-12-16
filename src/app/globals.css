@@ -337,3 +337,12 @@ details > summary::-webkit-details-marker { display: none; }
   .card-in, .card-in .poster-img { animation: none !important; opacity: 1 !important; }
   .grain { display: none; }
 }
+
+/* Phones: the tiniest labels (8–9px) are lifted to a readable 10px. Unlayered so it
+   wins over the arbitrary text-[0.5xrem] utilities. */
+@media (max-width: 639.98px) {
+  [class*="text-[0.4"],
+  [class*="text-[0.5"] {
+    font-size: 0.625rem;
+  }
+}

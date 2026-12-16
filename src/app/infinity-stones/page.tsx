@@ -58,7 +58,7 @@ export default function StonesPage() {
       <div className="mx-auto mt-24 max-w-[1280px] space-y-28 px-4 sm:px-6 lg:px-10">
         {stones.map((s, i) => (
           <section key={s.slug} id={s.slug} aria-labelledby={`${s.slug}-h`} className="relative scroll-mt-24">
-            <div aria-hidden="true" className="pointer-events-none absolute -inset-x-20 -top-20 bottom-0 -z-10" style={{ background: `radial-gradient(40% 50% at ${i % 2 ? "85%" : "15%"} 20%, ${s.color}22, transparent 70%)` }} />
+            <div aria-hidden="true" className="pointer-events-none absolute -inset-x-4 -top-20 bottom-0 -z-10 sm:-inset-x-6 lg:-inset-x-20" style={{ background: `radial-gradient(40% 50% at ${i % 2 ? "85%" : "15%"} 20%, ${s.color}22, transparent 70%)` }} />
             <div className={`grid items-start gap-10 lg:gap-16 ${i % 2 ? "lg:grid-cols-[minmax(0,1fr)_320px]" : "lg:grid-cols-[320px_minmax(0,1fr)]"}`}>
               <div className={`flex flex-col items-center text-center ${i % 2 ? "lg:col-start-2 lg:row-start-1" : ""}`}>
                 <Gem color={s.color} glow={s.glow} size={150} />

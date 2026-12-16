@@ -50,7 +50,7 @@ function GuideCard({ slug, big = false }: { slug: string; big?: boolean }) {
         )}
         <div className={`relative flex h-full flex-col p-6 ${big ? "sm:p-10 md:order-first" : ""}`}>
           <div className="engrave text-[0.6rem] text-gold">{g.kicker}</div>
-          <h2 className={`display mt-3 text-ink transition-colors group-hover:text-emerald ${big ? "text-[clamp(2.6rem,5vw,4.5rem)]" : "text-4xl"}`}>{g.name}</h2>
+          <h2 className={`display mt-3 text-ink transition-colors group-hover:text-emerald ${big ? "text-[clamp(2.1rem,9vw,4.5rem)] [overflow-wrap:anywhere]" : "text-4xl"}`}>{g.name}</h2>
           <p className={`mt-3 max-w-md leading-relaxed text-muted ${big ? "text-lg" : "text-sm"}`}>{g.blurb}</p>
           <div className="mt-6 flex items-center">
             {strip.map((t, k) => (

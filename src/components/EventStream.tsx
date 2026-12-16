@@ -31,10 +31,16 @@ export function EventStream() {
           const hidden = e.spoiler && !reveal && !opened[i];
           const left = i % 2 === 0;
           return (
-            <li key={e.name} className="relative grid gap-6 pb-16 pl-12 md:grid-cols-2 md:gap-16 md:pl-0">
+            <li key={e.name} className="relative grid grid-cols-[minmax(0,1fr)] gap-6 pb-16 pl-12 md:grid-cols-2 md:gap-16 md:pl-0">
               <span aria-hidden="true" className="absolute left-4 top-3 z-10 h-4 w-4 -translate-x-1/2 rotate-45 border border-gold bg-void shadow-[0_0_14px_rgb(207_169_94/0.6)] md:left-1/2" />
               <div className={`md:pt-0 ${left ? "md:text-right" : "md:col-start-2"}`}>
-                <div className="display text-[clamp(4rem,9vw,7rem)] leading-[0.85] text-transparent [-webkit-text-stroke:1px_rgb(207_169_94/0.55)]">{e.year}</div>
+                <div
+                  className={`display leading-[0.85] text-transparent [-webkit-text-stroke:1px_rgb(207_169_94/0.55)] ${
+                    e.year.length > 6 ? "text-[clamp(2.6rem,7vw,5rem)] [overflow-wrap:anywhere]" : "text-[clamp(4rem,9vw,7rem)]"
+                  }`}
+                >
+                  {e.year}
+                </div>
                 <div className="label mt-2 text-[0.58rem] text-emerald">{e.where}</div>
               </div>
               <article className={`group frame cut ${left ? "md:col-start-2 md:row-start-1" : "md:col-start-1 md:row-start-1"}`}>

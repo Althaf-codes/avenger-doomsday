@@ -136,7 +136,7 @@ export default async function CharacterPage({ params }: PageProps<"/characters/[
           </section>
         )}
 
-        <nav aria-label="Previous and next character" className="mt-20 grid gap-4 sm:grid-cols-2">
+        <nav aria-label="Previous and next character" className="mt-20 grid grid-cols-[minmax(0,1fr)] gap-4 sm:grid-cols-2">
           {[prev, next].map((o, k) => (
             <Link key={o.slug} href={`/characters/${o.slug}`} className="duo-hover group frame cut block">
               <div className={`inner cut flex items-center gap-4 p-3 ${k ? "sm:flex-row-reverse sm:text-right" : ""}`}>

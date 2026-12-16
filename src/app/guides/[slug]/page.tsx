@@ -59,7 +59,7 @@ export default async function GuidePage({ params }: PageProps<"/guides/[slug]">)
         </div>
       </header>
 
-      <div className="mx-auto grid max-w-[1280px] gap-12 px-4 sm:px-6 lg:grid-cols-[1fr_260px] lg:px-10">
+      <div className="mx-auto grid max-w-[1280px] grid-cols-[minmax(0,1fr)] gap-12 px-4 sm:px-6 lg:grid-cols-[minmax(0,1fr)_260px] lg:px-10">
         <GuideList slugs={items.map((t) => t.slug)} />
         <aside className="lg:sticky lg:top-24 lg:self-start">
           <Allies where={`Guide: ${g.name}`} />

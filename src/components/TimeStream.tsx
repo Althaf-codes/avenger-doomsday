@@ -4,6 +4,7 @@ import Link from "next/link";
 import { memo, useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import { chapters, formatMinutes, kindLabel, minutesFor, titles, type Title } from "@/data/titles";
 import { castOf } from "@/data/characters";
+import { readLabel } from "@/lib/reading";
 import { useHydrated, useSeen } from "@/lib/seen";
 import { phaseHex, phaseRgb } from "@/lib/media";
 import { Poster, Portrait } from "./Media";
@@ -444,7 +445,7 @@ const TitleCard = memo(function TitleCard({
   const num = String(index + 1).padStart(2, "0");
   const tint = phaseRgb[t.phase];
   const accent = phaseHex[t.phase];
-  const length = t.kind === "series" ? `${t.episodes} episodes` : t.runtime ? formatMinutes(t.runtime) : "Runtime TBA";
+  const readTime = readLabel(t);
 
   return (
     <div id={t.slug} className="relative scroll-mt-40 pb-7 pl-14 sm:pl-16">
@@ -520,7 +521,17 @@ const TitleCard = memo(function TitleCard({
               )}
 
               <div className="relative mt-2.5 flex flex-wrap gap-x-3 gap-y-1 font-mono text-[0.68rem] text-faint">
-                <span className="text-ink/80">{length}</span>
+                <Link
+                  href={`/title/${t.slug}`}
+                  className="inline-flex items-center gap-1.5 text-emerald/90 transition-colors hover:text-emerald"
+                  title={`Read the story of ${t.title}`}
+                >
+                  <svg viewBox="0 0 16 16" className="h-3 w-3" aria-hidden="true">
+                    <path d="M2 3.5C4 2.5 6 2.5 8 4c2-1.5 4-1.5 6-.5V13c-2-1-4-1-6 .5C6 12 4 12 2 13z" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinejoin="round" />
+                    <path d="M8 4v9.5" stroke="currentColor" strokeWidth="1.3" />
+                  </svg>
+                  {readTime}
+                </Link>
                 <span>{t.released.slice(0, 4)}</span>
                 {t.director && <span className="hidden truncate md:inline">dir. {t.director}</span>}
               </div>
